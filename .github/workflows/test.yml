@@ -1,0 +1,33 @@
+name: Test Cask
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out tap
+        uses: actions/checkout@v4
+
+      - name: Add local tap
+        run: brew tap devshuai/tap "$GITHUB_WORKSPACE"
+
+      - name: Audit and style
+        run: |
+          brew audit --strict --cask devshuai/tap/specus-client
+          brew style --cask devshuai/tap/specus-client
+
+      - name: Install and run help
+        run: |
+          brew install --cask devshuai/tap/specus-client
+          specus-client -h
+
+      - name: Uninstall
+        if: always()
+        run: brew uninstall --cask devshuai/tap/specus-client || true
