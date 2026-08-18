@@ -16,18 +16,18 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Add local tap
-        run: brew tap devshuai/tap "$GITHUB_WORKSPACE"
+        run: brew tap devshuai/specus "$GITHUB_WORKSPACE"
 
       - name: Audit and style
         run: |
-          brew audit --strict --cask devshuai/tap/specus-client
-          brew style --cask devshuai/tap/specus-client
+          brew audit --strict --cask devshuai/specus/specus-client
+          brew style --cask devshuai/specus/specus-client
 
       - name: Install and run help
         run: |
-          brew install --cask devshuai/tap/specus-client
+          brew install --cask devshuai/specus/specus-client
           specus-client -h
 
       - name: Uninstall
         if: always()
-        run: brew uninstall --cask devshuai/tap/specus-client || true
+        run: brew uninstall --cask devshuai/specus/specus-client || true

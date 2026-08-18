@@ -5,7 +5,7 @@ This tap distributes the macOS Specus command-line client for Apple Silicon and 
 ## Install
 
 ```bash
-brew install --cask devshuai/tap/specus-client
+brew install --cask devshuai/specus/specus-client
 ```
 
 Specus Client requires a JSONC configuration file:
