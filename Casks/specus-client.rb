@@ -1,9 +1,9 @@
 cask "specus-client" do
   arch arm: "arm64", intel: "x64"
 
-  version "1.2.0"
-  sha256 arm:   "b0f3f5bb72975a7b4568a9a2b2bceca60d63b06ee5322fc7162914b9482b6e86",
-         intel: "1220eb6bf3f2808fcc20ec58ca7f4b2ca574ea246b02bf81bfcf3c8561d32602"
+  version "1.2.1"
+  sha256 arm:   "e3d671b1fc9cc6b94a0dba82e22ffa4e9881797feed32ac397e15e11a4b1a497",
+         intel: "a3f8a233a35184ce4af5cc7f06cef3c962d6cdb640b7bfdd3414cb3cdb14dee9"
 
   url "https://github.com/devShuai/specus/releases/download/v#{version}/specus-client-go-v#{version}-macos-#{arch}.tar.gz"
   name "Specus Client"
