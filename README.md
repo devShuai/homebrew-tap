@@ -8,11 +8,17 @@ This tap distributes the macOS Specus command-line client for Apple Silicon and 
 brew install --cask devshuai/specus/specus-client
 ```
 
-Specus Client requires a JSONC configuration file:
+Open the local browser workspace (v1.2.6 or later). A missing configuration can be created there:
 
 ```bash
-specus-client -config /path/to/client.jsonc
+specus-client ui --config /path/to/client.jsonc
 ```
+
+The workspace listens only on `127.0.0.1` and uses a one-time code from the terminal.
+Saving configuration does not connect automatically. Closing the browser keeps the
+tunnel running; Ctrl+C in the management terminal disconnects its owned tunnel and exits.
+For manual browser access use `--no-open`; `--port 8765` selects a fixed loopback port.
+For pure CLI operation use `specus-client --config /path/to/client.jsonc`.
 
 ## Upgrade
 

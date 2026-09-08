@@ -9,7 +9,11 @@ permissions:
 
 jobs:
   test:
-    runs-on: macos-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-15-intel]
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     steps:
       - name: Check out tap
@@ -27,6 +31,21 @@ jobs:
         run: |
           brew install --cask devshuai/specus/specus-client
           specus-client -h
+
+      - name: Check out matching release acceptance fixtures
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: devShuai/specus
+          ref: v1.2.6
+          path: release-fixtures
+          sparse-checkout: scripts
+          persist-credentials: false
+
+      - name: Verify installed version and local management lifecycle
+        run: |
+          test "$(specus-client --version)" = "1.2.6"
+          export TMPDIR="$(cd "$RUNNER_TEMP" && pwd -P)"
+          python3 release-fixtures/scripts/test-cli-ui.py --name go --binary "$(command -v specus-client)"
 
       - name: Uninstall
         if: always()
